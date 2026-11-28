@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -26,6 +26,14 @@
       --wa: #1FA855;
       --wa-hover: #188A45;
       --radius: 12px;
+
+      /* Colores del tema micheladas */
+      --bg-micheladas: #292D36;
+      --bg-micheladas-dark: #1F2229;
+      --accent-gold: #FFCC33;
+      --accent-coral: #FF593D;
+      --accent-teal: #20BFA9;
+      --accent-lime: #8BCB43;
     }
 
     * { box-sizing: border-box; }
@@ -40,6 +48,7 @@
       color: var(--ink);
       background: var(--bg);
       -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s ease, color .25s ease;
     }
 
     .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
@@ -49,13 +58,13 @@
     :focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
 
     /* Encabezado */
-    .site-header { background: var(--brand); color: #fff; }
+    .site-header { background: var(--brand); color: #fff; transition: background-color .25s ease; }
     .site-header .wrap { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
     .site-logo { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #fff; flex: none; }
     .site-name { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .2px; line-height: 1.2; }
     .site-tag { margin: 0; font-size: 12.5px; color: #D9CBC4; }
 
-    .info-bar { background: var(--brand-soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+    .info-bar { background: var(--brand-soft); border-bottom: 1px solid var(--line); font-size: 13px; transition: background-color .25s ease; }
     .info-bar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; padding-bottom: 9px; }
     .info-bar strong { font-weight: 700; }
     .info-bar span { color: var(--muted); }
@@ -151,19 +160,70 @@
     .cart-total { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .cart-btn { font: inherit; font-weight: 700; font-size: 14px; color: var(--brand); background: #fff; border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; }
 
-    /* Micheladas */
-    .soon { background: var(--brand); color: #fff; border-radius: var(--radius); padding: 22px 18px; margin-bottom: 12px; }
-    .soon h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-    .soon p { margin: 0 0 18px; color: #D9CBC4; font-size: 14px; }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .unit { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 4px; text-align: center; }
-    .unit b { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .unit span { font-size: 11.5px; color: #D9CBC4; }
-    .countdown-done { font-weight: 800; font-size: 18px; }
-
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 8px 0 24px; }
 
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    /* ---------------------------------------------------- */
+    /* Micheladas: banner y contador                         */
+    /* ---------------------------------------------------- */
+    .banner-micheladas {
+      background: var(--bg-micheladas);
+      border: 2px solid var(--accent-teal);
+      border-radius: 14px;
+      padding: 26px 16px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .tag-lanzamiento {
+      display: inline-block; background: var(--accent-coral); color: #fff;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+      padding: 5px 12px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .titulo-micheladas {
+      font-family: 'Titan One', sans-serif; font-weight: 400; font-size: 30px;
+      margin: 0 0 10px; color: var(--accent-gold); letter-spacing: 1px; text-transform: uppercase;
+    }
+    .subtitulo-micheladas { font-size: 13px; color: #fff; margin: 0 0 18px; line-height: 1.5; font-weight: 500; }
+    .caja-contador {
+      background: rgba(32, 191, 169, 0.12); border: 1.5px solid var(--accent-lime);
+      border-radius: 10px; padding: 14px;
+    }
+    .label-contador {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--accent-lime); margin-bottom: 8px; font-weight: 800;
+    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .unit { text-align: center; }
+    .unit b { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--accent-gold); font-variant-numeric: tabular-nums; }
+    .unit span { font-size: 11.5px; color: var(--accent-lime); font-weight: 600; }
+    .countdown-done { font-weight: 800; font-size: 18px; color: var(--accent-gold); }
+
+    /* ---------------------------------------------------- */
+    /* Tema dinámico micheladas (cambia toda la página)      */
+    /* ---------------------------------------------------- */
+    body.tema-micheladas { background: var(--bg-micheladas); color: #fff; }
+
+    body.tema-micheladas .site-header { background: var(--bg-micheladas-dark); border-bottom: 2px solid var(--accent-teal); }
+    body.tema-micheladas .site-logo { border: 2px solid var(--accent-gold); }
+    body.tema-micheladas .site-tag { color: var(--accent-teal); }
+
+    body.tema-micheladas .info-bar { background: var(--bg-micheladas-dark); border-bottom: 1px solid var(--accent-teal); }
+    body.tema-micheladas .info-bar strong { color: var(--accent-gold); }
+    body.tema-micheladas .info-bar span { color: #fff; }
+
+    body.tema-micheladas .tabs { border-bottom-color: var(--accent-teal); }
+    body.tema-micheladas .tab { color: #fff; }
+    body.tema-micheladas .tab[aria-selected="true"] { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+    body.tema-micheladas .card { background: var(--bg-micheladas); border: 1.5px solid var(--accent-coral); color: #fff; }
+    body.tema-micheladas .card h3 { color: #fff; }
+    body.tema-micheladas .static-row { background: var(--bg-micheladas-dark); border: 1.5px solid var(--accent-teal); }
+    body.tema-micheladas .static-row span:first-child { color: #B8C0CC; }
+    body.tema-micheladas .static-row span:last-child { color: #fff; }
+
+    body.tema-micheladas footer { color: var(--accent-teal); }
+
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -283,18 +343,24 @@
 
     <!-- MICHELADAS -->
     <section id="seccion-micheladas" class="panel" role="tabpanel" aria-labelledby="tab-micheladas">
-      <div class="soon">
-        <h2>Micheladas</h2>
-        <p>Muy pronto: recetas de autor preparadas al momento. Apertura el 13 de diciembre.</p>
-        <div class="countdown" id="contador-micheladas" aria-live="off">
-          <div class="unit"><b id="c-d">--</b><span>días</span></div>
-          <div class="unit"><b id="c-h">--</b><span>horas</span></div>
-          <div class="unit"><b id="c-m">--</b><span>min</span></div>
-          <div class="unit"><b id="c-s">--</b><span>seg</span></div>
+      <div class="banner-micheladas">
+        <span class="tag-lanzamiento">Próximo lanzamiento</span>
+        <h2 class="titulo-micheladas">Micheladas</h2>
+        <p class="subtitulo-micheladas">¡Muy pronto podrás descubrir recetas y combinaciones de autor preparadas al momento!</p>
+
+        <div class="caja-contador">
+          <div class="label-contador">Apertura oficial en</div>
+          <div class="countdown" id="contador-micheladas" aria-live="off">
+            <div class="unit"><b id="c-d">--</b><span>días</span></div>
+            <div class="unit"><b id="c-h">--</b><span>horas</span></div>
+            <div class="unit"><b id="c-m">--</b><span>min</span></div>
+            <div class="unit"><b id="c-s">--</b><span>seg</span></div>
+          </div>
         </div>
       </div>
+
       <div class="card">
-        <h3>Entrega</h3>
+        <h3>Detalles de entrega</h3>
         <div class="static-row"><span>Lugar</span><span>Casa de abuelos</span></div>
         <div class="static-row" style="margin-top:6px"><span>Fecha</span><span>13 de diciembre</span></div>
       </div>
@@ -347,9 +413,12 @@
         document.getElementById("tab-" + s).setAttribute("aria-selected", String(activa));
       });
       const mich = seccion === "micheladas";
+      document.body.classList.toggle("tema-micheladas", mich);
       document.body.classList.toggle("sin-barra", mich);
       document.getElementById("barra-carrito-fija").style.display = mich ? "none" : "block";
       document.getElementById("info-fecha").textContent = mich ? "Entrega: 13 de diciembre" : "Entrega: 28 de noviembre";
+      const metaTema = document.querySelector('meta[name="theme-color"]');
+      if (metaTema) metaTema.setAttribute("content", mich ? "#1F2229" : "#2B1B18");
       if (mich) { actualizarContador(); iniciarContador(); } else { detenerContador(); }
     }
 
@@ -382,7 +451,7 @@
     function actualizarContador() {
       const diff = FECHA_OBJETIVO - Date.now();
       if (diff <= 0) {
-        document.getElementById("contador-micheladas").innerHTML = '<div class="countdown-done" style="grid-column:1/-1">Ya disponibles</div>';
+        document.getElementById("contador-micheladas").innerHTML = '<div class="countdown-done" style="grid-column:1/-1">¡DISPONIBLES AHORA!</div>';
         detenerContador();
         return;
       }
