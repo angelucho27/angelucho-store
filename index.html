@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2B1B18">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Angelucho’s Store: alfajores artesanales con entrega programada. Pide por WhatsApp.">
   <title>Angelucho’s Store | Alfajores y Micheladas</title>
 
+  <link rel="preload" as="image" href="./logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
@@ -50,6 +51,49 @@
       -webkit-tap-highlight-color: transparent;
       transition: background-color .25s ease, color .25s ease;
     }
+
+    body.cargando { overflow: hidden; }
+
+    /* ---------------------------------------------------- */
+    /* Pantalla de carga: solo logo (estilo app)             */
+    /* ---------------------------------------------------- */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .45s ease, visibility 0s linear .45s;
+    }
+
+    .splash-logo {
+      display: block;
+      width: min(40vw, 168px);
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform, opacity;
+      transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+      animation: splashEntrada .7s cubic-bezier(.22, 1, .36, 1) .05s backwards;
+    }
+
+    @keyframes splashEntrada {
+      from { opacity: 0; transform: scale(.86); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    #splash-screen.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splash-screen.splash-hidden .splash-logo { transform: scale(1.18); }
 
     .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
     main.wrap { padding-bottom: 112px; }
@@ -162,9 +206,7 @@
 
     footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 8px 0 24px; }
 
-    /* ---------------------------------------------------- */
-    /* Micheladas: banner y contador                         */
-    /* ---------------------------------------------------- */
+    /* Micheladas: banner y contador */
     .banner-micheladas {
       background: var(--bg-micheladas);
       border: 2px solid var(--accent-teal);
@@ -198,9 +240,7 @@
     .unit span { font-size: 11.5px; color: var(--accent-lime); font-weight: 600; }
     .countdown-done { font-weight: 800; font-size: 18px; color: var(--accent-gold); }
 
-    /* ---------------------------------------------------- */
-    /* Tema dinámico micheladas (cambia toda la página)      */
-    /* ---------------------------------------------------- */
+    /* Tema dinámico micheladas (cambia toda la página) */
     body.tema-micheladas { background: var(--bg-micheladas); color: #fff; }
 
     body.tema-micheladas .site-header { background: var(--bg-micheladas-dark); border-bottom: 2px solid var(--accent-teal); }
@@ -223,10 +263,19 @@
 
     body.tema-micheladas footer { color: var(--accent-teal); }
 
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+      .splash-logo { animation: none; }
+      #splash-screen { transition: opacity .2s ease, visibility 0s linear .2s !important; }
+    }
   </style>
 </head>
-<body>
+<body class="cargando">
+
+  <!-- Pantalla de carga: solo el logo -->
+  <div id="splash-screen" aria-hidden="true">
+    <img src="./logo.jpg" alt="" class="splash-logo" fetchpriority="high" decoding="async">
+  </div>
 
   <header class="site-header">
     <div class="wrap">
@@ -390,6 +439,7 @@
     const FIREBASE_URL = "https://empresas-f69c6-default-rtdb.firebaseio.com/";
     const PRECIO_UNIDAD = 5000;
     const FECHA_OBJETIVO = new Date("December 13, 2026 13:00:00").getTime();
+    const SPLASH_MS = 2500;
 
     const SABORES = ["lulada", "snickers", "snowreo"];
     const NOMBRES = { lulada: "Lulada", snickers: "Snickers", snowreo: "Snowreo" };
@@ -400,6 +450,18 @@
     let enviandoPedido = false;
 
     const pesos = (n) => "$" + n.toLocaleString("es-CO");
+
+    /* Pantalla de carga: se muestra SPLASH_MS y sale con zoom + desvanecido */
+    function ocultarSplash() {
+      const splash = document.getElementById("splash-screen");
+      if (!splash || splash.classList.contains("splash-hidden")) return;
+      splash.classList.add("splash-hidden");
+      document.body.classList.remove("cargando");
+      const metaTema = document.querySelector('meta[name="theme-color"]');
+      if (metaTema) metaTema.setAttribute("content", "#2B1B18");
+      setTimeout(() => splash.remove(), 700);
+    }
+    setTimeout(ocultarSplash, SPLASH_MS);
 
     document.addEventListener("DOMContentLoaded", () => {
       actualizarResumenPedido();
