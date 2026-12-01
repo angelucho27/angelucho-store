@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#7A1C1A">
-  <meta name="description" content="Angelucho's Store: edicion Navidad de alfajores artesanales y micheladas. Pide por WhatsApp.">
-  <title>Angelucho's Store | Edicion Navidad</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Angelucho's Store: alfajores artesanales y micheladas. Pide por WhatsApp.">
+  <title>Angelucho's Store | Alfajores y micheladas</title>
 
   <link rel="preload" as="image" href="./logo.jpg">
   <link rel="preload" as="image" href="./fondo-navidad.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&family=Titan+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-navidad: #FBF6EE;
       --bg-navidad-img: url("./fondo-navidad.jpg");
-      --velo-navidad: rgba(251, 246, 238, 0.86);
+      --velo-navidad: rgba(251, 246, 238, 0.84);
       --surface: #FFFDF9;
       --ink: #241514;
       --muted: #6A4A44;
@@ -65,7 +65,7 @@
     body.cargando { overflow: hidden; }
 
     /* ---------------------------------------------------- */
-    /* Pantalla de carga: solo logo                         */
+    /* Pantalla de carga: fondo blanco puro igual al logo   */
     /* ---------------------------------------------------- */
     #splash-screen {
       position: fixed;
@@ -74,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #FFFDF9;
+      background: #FFFFFF;
       opacity: 1;
       visibility: visible;
       transition: opacity .4s ease, visibility 0s linear .4s;
@@ -82,9 +82,10 @@
 
     .splash-logo {
       display: block;
-      width: min(40vw, 168px);
+      width: min(44vw, 176px);
       height: auto;
       object-fit: contain;
+      background: #FFFFFF;
       user-select: none;
       -webkit-user-drag: none;
       will-change: transform, opacity;
@@ -105,13 +106,33 @@
 
     #splash-screen.splash-hidden .splash-logo { transform: scale(1.2); }
 
+    /* Letra navideña tipo bastón con borde negro para lectura clara */
+    .letra-cascabel {
+      font-family: 'Titan One', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      background-image: repeating-linear-gradient(
+        135deg,
+        #E6392E 0px,
+        #E6392E 7px,
+        #FFFFFF 7px,
+        #FFFFFF 14px
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.1px #140D0C;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.45));
+    }
+
     .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
     main.wrap { padding-bottom: 112px; }
     body.sin-barra main.wrap { padding-bottom: 32px; }
 
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-    /* Encabezado navideño */
+    /* Encabezado */
     .site-header {
       background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
       color: #FFFDF9;
@@ -124,17 +145,17 @@
       height: 48px;
       border-radius: 11px;
       object-fit: cover;
-      background: #fff;
+      background: #FFFFFF;
       border: 2px solid var(--gold);
       flex: none;
     }
     .site-name {
       margin: 0;
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 25px;
-      font-weight: 700;
+      font-family: 'Titan One', sans-serif;
+      font-size: 20px;
+      font-weight: 400;
       letter-spacing: .5px;
-      line-height: 1.1;
+      line-height: 1.15;
     }
     .site-tag { margin: 2px 0 0; font-size: 12.5px; color: #F7DEC0; font-weight: 500; }
 
@@ -156,7 +177,7 @@
       font-weight: 700;
       font-size: 15px;
       color: var(--muted);
-      background: rgba(255, 253, 249, 0.72);
+      background: rgba(255, 253, 249, 0.78);
       border: 0;
       border-bottom: 3px solid transparent;
       border-radius: 10px 10px 0 0;
@@ -175,11 +196,8 @@
 
     h2.section-title {
       margin: 0 0 4px;
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: .4px;
-      color: var(--brand);
+      font-size: 24px;
+      line-height: 1.2;
     }
     .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; font-weight: 500; }
 
@@ -205,13 +223,11 @@
       border: 1px solid var(--line);
     }
     .product > div:last-child { display: flex; flex-direction: column; min-width: 0; }
-    .product-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; }
+    .product-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; }
     .product-name {
       margin: 0;
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.2;
     }
     .product-price {
       font-weight: 700;
@@ -220,7 +236,7 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .product-note { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .product-note { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
     .stock { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ok); }
     .stock.agotado { color: var(--danger); }
 
@@ -264,10 +280,8 @@
     }
     .card h3 {
       margin: 0 0 14px;
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--brand);
+      font-size: 19px;
+      line-height: 1.2;
     }
     .field { margin-bottom: 14px; }
     .label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
@@ -421,12 +435,12 @@
       margin-bottom: 10px;
     }
     .titulo-micheladas {
-      font-family: 'Mountains of Christmas', cursive;
-      font-weight: 700;
-      font-size: 36px;
+      font-family: 'Titan One', sans-serif;
+      font-weight: 400;
+      font-size: 30px;
       margin: 0 0 10px;
       color: var(--accent-gold);
-      letter-spacing: .8px;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
     .subtitulo-micheladas { font-size: 13.5px; color: #fff; margin: 0 0 18px; line-height: 1.5; font-weight: 500; }
@@ -496,7 +510,7 @@
       <img src="./logo.jpg" alt="Logo de Angelucho's Store" class="site-logo" width="48" height="48">
       <div>
         <h1 class="site-name">Angelucho's Store</h1>
-        <p class="site-tag">Edicion Navidad - Alfajores y micheladas</p>
+        <p class="site-tag">Alfajores y micheladas</p>
       </div>
     </div>
   </header>
@@ -516,13 +530,13 @@
 
     <!-- ALFAJORES -->
     <section id="seccion-alfajores" class="panel active" role="tabpanel" aria-labelledby="tab-alfajores">
-      <h2 class="section-title">Alfajores de Navidad</h2>
+      <h2 class="section-title letra-cascabel">Alfajores</h2>
       <p class="section-sub">Lote limitado de 30 unidades. Cada alfajor incluye un vaso de tinto.</p>
 
       <article class="product">
         <img class="product-img" src="./lulada.jpg" alt="Alfajor de Lulada" width="96" height="96">
         <div>
-          <div class="product-top"><h3 class="product-name">Alfajor de Lulada</h3><span class="product-price">$5.000</span></div>
+          <div class="product-top"><h3 class="product-name letra-cascabel">Alfajor de Lulada</h3><span class="product-price">$5.000</span></div>
           <p class="product-note">Incluye vaso de tinto</p>
           <p class="stock" id="texto-stock-lulada">Disponibles: 10 unidades</p>
           <div class="product-bottom">
@@ -538,7 +552,7 @@
       <article class="product">
         <img class="product-img" src="./snickers.jpg" alt="Alfajor de Snickers" width="96" height="96" loading="lazy">
         <div>
-          <div class="product-top"><h3 class="product-name">Alfajor de Snickers</h3><span class="product-price">$5.000</span></div>
+          <div class="product-top"><h3 class="product-name letra-cascabel">Alfajor de Snickers</h3><span class="product-price">$5.000</span></div>
           <p class="product-note">Incluye vaso de tinto</p>
           <p class="stock" id="texto-stock-snickers">Disponibles: 10 unidades</p>
           <div class="product-bottom">
@@ -554,7 +568,7 @@
       <article class="product">
         <img class="product-img" src="./snowreo.jpg" alt="Alfajor de Snowreo" width="96" height="96" loading="lazy">
         <div>
-          <div class="product-top"><h3 class="product-name">Alfajor de Snowreo</h3><span class="product-price">$5.000</span></div>
+          <div class="product-top"><h3 class="product-name letra-cascabel">Alfajor de Snowreo</h3><span class="product-price">$5.000</span></div>
           <p class="product-note">Incluye vaso de tinto</p>
           <p class="stock" id="texto-stock-snowreo">Disponibles: 10 unidades</p>
           <div class="product-bottom">
@@ -568,7 +582,7 @@
       </article>
 
       <div class="card" id="bloque-detalles-orden">
-        <h3>Datos del pedido</h3>
+        <h3 class="letra-cascabel">Datos del pedido</h3>
 
         <div class="field">
           <label class="label" for="nombre">Nombre o apodo</label>
@@ -832,7 +846,7 @@
       });
 
       const mensaje = [
-        "Hola, quisiera realizar el siguiente pedido en Angelucho's Store (Edicion Navidad):",
+        "Hola, quisiera realizar el siguiente pedido en Angelucho's Store:",
         "",
         ...lineas,
         "",
